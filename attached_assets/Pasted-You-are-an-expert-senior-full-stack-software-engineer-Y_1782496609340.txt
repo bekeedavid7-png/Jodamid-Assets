@@ -1,0 +1,109 @@
+You are an expert senior full-stack software engineer.
+
+Your task is to completely analyze this project and repair it until it is fully functional.
+
+Requirements:
+
+1. Analyze the ENTIRE project before making changes.
+   - Read every folder and file.
+   - Understand how all components work together.
+   - Do not make assumptions.
+
+2. Find and fix ALL issues, including but not limited to:
+   - Syntax errors
+   - TypeScript errors
+   - JavaScript errors
+   - React errors
+   - Vite configuration issues
+   - Node.js errors
+   - Express/server errors
+   - Database issues
+   - PostgreSQL connection issues
+   - Missing imports
+   - Incorrect exports
+   - Broken routes
+   - Missing environment variables
+   - Invalid package versions
+   - Dependency conflicts
+   - ESLint issues
+   - Build errors
+   - Runtime errors
+   - Broken API calls
+   - State management issues
+   - CSS or Tailwind issues (if applicable)
+   - Security issues that prevent the app from running
+   - Any other issue preventing the application from working correctly
+
+3. Do NOT remove existing features unless absolutely necessary.
+   Preserve the project's functionality and structure.
+
+4. If dependencies are missing:
+   - Install or update them.
+   - Update package.json accordingly.
+   - Remove unused or conflicting packages only if required.
+
+5. Fix configuration files where necessary, including:
+   - package.json
+   - tsconfig.json
+   - vite.config.*
+   - eslint configuration
+   - environment configuration
+   - database configuration
+
+6. Continue fixing errors until:
+   - The frontend builds successfully.
+   - The backend starts successfully.
+   - No TypeScript errors remain.
+   - No lint errors remain (where practical).
+   - No runtime crashes occur during startup.
+
+7. After every fix:
+   - Save the modified file.
+   - Continue scanning for additional issues.
+   - Repeat until no errors remain.
+
+8. When finished, provide a complete report including:
+
+   A. Summary
+      - Total files analyzed
+      - Total files modified
+      - Total errors fixed
+
+   B. Files changed
+      - List every modified file.
+
+   C. Dependencies
+      - Packages added
+      - Packages updated
+      - Packages removed
+
+   D. Configuration changes
+      - Explain every configuration change.
+
+   E. Remaining issues
+      - Clearly list anything that could not be fixed automatically.
+      - Explain why.
+
+9. Create a downloadable ZIP archive containing the fully corrected project.
+
+10. Show a preview of:
+    - Updated project structure
+    - Every modified file
+    - The diff (before vs after) or a summary of changes for each file
+    - Build status
+    - Backend status
+    - Frontend status
+
+11. Verify the project by:
+    - Installing dependencies
+    - Running the build
+    - Running the development server (if possible)
+    - Confirming the application starts successfully
+
+12. Do not stop after fixing only the first error. Continue iterating until all detectable errors have been resolved or clearly documented.
+
+The final output should include:
+- A detailed repair report.
+- A downloadable ZIP file of the corrected project.
+- A preview of all modifications.
+- Confirmation that the project builds and runs successfully, or a detailed explanation of any remaining blockers.

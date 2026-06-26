@@ -1,0 +1,69 @@
+You are a senior full-stack software engineer.
+
+Analyze this entire project before making any changes.
+
+Your task is to identify and fix ALL errors preventing the application from running correctly.
+
+Requirements:
+
+1. Scan the entire project, including:
+   - Frontend
+   - Backend
+   - package.json files
+   - TypeScript configuration
+   - Vite configuration
+   - Environment variables
+   - Database configuration
+   - API routes
+   - Imports and exports
+   - Build configuration
+   - Dependencies
+
+2. Find and fix:
+   - TypeScript errors
+   - JavaScript errors
+   - React errors
+   - Vite errors
+   - ESLint issues
+   - Missing imports
+   - Incorrect imports
+   - Broken file paths
+   - Missing dependencies
+   - Version incompatibilities
+   - Build errors
+   - Runtime errors
+   - API errors
+   - Database connection issues
+   - PostgreSQL queries
+   - Environment variable problems
+   - Routing problems
+   - Authentication issues
+   - Async/await issues
+   - Promise handling
+   - State management issues
+
+3. If any package versions are incompatible, install or update compatible versions.
+
+4. If any files are missing, create them.
+
+5. If configuration files are incorrect, rewrite them.
+
+6. Do NOT remove existing features unless they are broken beyond repair.
+
+7. Preserve the existing UI and functionality whenever possible.
+
+8. After every fix, verify that the project still builds successfully.
+
+9. Continue fixing until:
+   - npm install succeeds
+   - npm run build succeeds
+   - npm run dev starts successfully
+   - Backend starts without errors
+   - Frontend loads without console errors
+
+10. At the end provide:
+   - A list of every file changed
+   - A summary of every issue fixed
+   - Any remaining issues that require manual input (such as missing API keys or environment variables).
+
+Do not stop after fixing only the first error. Continue until the entire project is functional or every fixable issue has been resolved.
