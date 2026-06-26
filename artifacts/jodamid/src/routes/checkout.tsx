@@ -17,6 +17,7 @@ function CheckoutPage() {
   const [form, setForm] = useState({ fullName: "", phone: "", email: "", address: "", state: "", city: "" });
   const [pickup, setPickup] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [loading, setLoading] = useState(false);
 
   const fee = useMemo(() => pickup ? 0 : deliveryFeeFor(form.state), [pickup, form.state]);
   const total = subtotal + fee;
@@ -47,15 +48,21 @@ function CheckoutPage() {
   };
 
   const handlePay = async () => {
-    if (!validate()) return toast.error("Please fix the highlighted fields");
-    toast.loading("Initialising Paystack...");
-    await api.createOrder({ ...form, items, total });
-    setTimeout(() => {
-      toast.dismiss();
-      toast.success("Order placed! Paystack popup would appear here.");
+    if (!validate()) {
+      toast.error("Please fix the highlighted fields");
+      return;
+    }
+    setLoading(true);
+    try {
+      await api.createOrder({ ...form, items, total });
+      toast.success("Order placed! Paystack checkout would launch here in production.");
       clear();
       navigate({ to: "/account/orders" });
-    }, 1200);
+    } catch {
+      toast.error("Failed to place order. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const whatsappMessage = () => {
@@ -140,7 +147,10 @@ function CheckoutPage() {
               <div className="flex justify-between"><span className="text-muted-foreground">Delivery</span><span>{pickup ? "Pickup" : formatNaira(fee)}</span></div>
               <div className="flex justify-between border-t border-border pt-3 text-base font-semibold"><span>Total</span><span className="font-display text-xl text-primary">{formatNaira(total)}</span></div>
             </div>
-            <button onClick={handlePay} className="mt-5 w-full rounded-full bg-primary py-3.5 text-sm font-semibold text-primary-foreground hover:bg-accent">Pay with Paystack</button>
+            <button onClick={handlePay} disabled={loading}
+              className="mt-5 w-full rounded-full bg-primary py-3.5 text-sm font-semibold text-primary-foreground hover:bg-accent disabled:opacity-60">
+              {loading ? "Placing order…" : "Pay with Paystack"}
+            </button>
             <a href={whatsappMessage()} target="_blank" rel="noopener noreferrer" className="mt-3 block text-center text-sm font-medium text-[color:var(--whatsapp)] hover:underline">Order via WhatsApp instead</a>
           </aside>
         </div>
@@ -159,12 +169,20 @@ function Step({ n, label, done, active }: { n: number; label: string; done?: boo
     </li>
   );
 }
-function Bar() { return <div className="h-px flex-1 bg-border" />; }
-function Field({ label, value, onChange, error, type = "text", placeholder, className = "" }: { label: string; value: string; onChange: (v: string) => void; error?: string; type?: string; placeholder?: string; className?: string }) {
+
+function Bar() {
+  return <div className="h-px flex-1 bg-border" />;
+}
+
+function Field({ label, value, onChange, error, type = "text", placeholder, className = "" }: {
+  label: string; value: string; onChange: (v: string) => void;
+  error?: string; type?: string; placeholder?: string; className?: string;
+}) {
   return (
     <div className={className}>
       <label className="mb-1 block text-sm font-medium">{label}</label>
-      <input type={type} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} className={`w-full rounded-lg border bg-background p-3 text-sm outline-none focus:ring-2 ${error ? "border-destructive ring-destructive/30" : "border-input focus:ring-primary/30"}`} />
+      <input type={type} value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}
+        className={`w-full rounded-lg border bg-background p-3 text-sm outline-none focus:ring-2 ${error ? "border-destructive ring-destructive/30" : "border-input focus:ring-primary/30"}`} />
       {error && <div className="mt-1 text-xs text-destructive">{error}</div>}
     </div>
   );

@@ -69,6 +69,14 @@ export default defineConfig({
     strictPort: true,
     host: '0.0.0.0',
     allowedHosts: true,
+    proxy: {
+      // Forward /api requests to the API server in dev.
+      // In Replit, the API Server artifact consistently runs on port 8080.
+      '/api': {
+        target: `http://localhost:${process.env.API_SERVER_PORT ?? 8080}`,
+        changeOrigin: true,
+      },
+    },
     fs: {
       strict: true,
     },

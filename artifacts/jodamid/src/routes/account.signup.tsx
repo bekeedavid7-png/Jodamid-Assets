@@ -13,6 +13,7 @@ function SignupPage() {
   const navigate = useNavigate();
   const [form, setForm] = useState({ fullName: "", email: "", phone: "", password: "", confirm: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [loading, setLoading] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,10 +25,16 @@ function SignupPage() {
     if (form.password !== form.confirm) er.confirm = "Passwords don't match";
     setErrors(er);
     if (Object.keys(er).length) return;
-    await api.register(form);
-    localStorage.setItem("jodamid_token", "demo");
-    toast.success("Welcome to JODAMID!");
-    navigate({ to: "/account/orders" });
+    setLoading(true);
+    try {
+      const result = await api.register(form);
+      const token = result?.token ?? "demo";
+      localStorage.setItem("jodamid_token", token);
+      toast.success("Welcome to JODAMID!");
+      navigate({ to: "/account/orders" });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -42,7 +49,10 @@ function SignupPage() {
             <Input label="Phone" value={form.phone} onChange={v => setForm({ ...form, phone: v })} error={errors.phone} />
             <Input label="Password" type="password" value={form.password} onChange={v => setForm({ ...form, password: v })} error={errors.password} />
             <Input label="Confirm Password" type="password" value={form.confirm} onChange={v => setForm({ ...form, confirm: v })} error={errors.confirm} />
-            <button type="submit" className="w-full rounded-full bg-primary py-3.5 text-sm font-semibold text-primary-foreground hover:bg-accent">Create Account</button>
+            <button type="submit" disabled={loading}
+              className="w-full rounded-full bg-primary py-3.5 text-sm font-semibold text-primary-foreground hover:bg-accent disabled:opacity-60">
+              {loading ? "Creating account…" : "Create Account"}
+            </button>
           </form>
           <p className="mt-6 text-center text-sm text-muted-foreground">Already have an account? <Link to="/account/login" className="font-semibold text-primary hover:underline">Login</Link></p>
         </div>

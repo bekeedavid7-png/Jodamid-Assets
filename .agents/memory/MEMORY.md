@@ -1,0 +1,1 @@
+- [JODAMID Port Decisions](jodamid-port.md) — TanStack Start SSR → CSR, Vite proxy for /api, jodamid_ table prefix, admin JWT guard
